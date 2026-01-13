@@ -1,0 +1,128 @@
+*{
+    margin: 0;
+}
+
+$displays:none,flex,grid,block, inline-block;
+$justifies: space-between, space-evenly,space-around, center,end,start;
+$items : center,start, end; 
+$wraps:wrap,nowrap;
+
+@each $display in $displays {
+    .#{$display}{
+        display: $display;
+    }
+}
+@each $justify in $justifies {
+    .#{$justify}{
+        justify-content: $justify;
+    }
+}
+@each $item in $items {
+    .item-#{$item}{
+        align-items: $item;
+    }
+}
+@each $wrap in $wraps {
+    .#{$wrap} {
+        flex-wrap: $wrap;
+    }
+}
+@for $i from 1 through 100{
+    .w-#{$i}{
+        width: $i*1%;
+    }
+    .margin-#{$i}{
+        margin: $i*10px;
+    }
+    .h-#{$i}{
+        height: $i*10px;
+    }
+    .size-#{$i}{
+        font-size: $i*1px;
+    }
+     .padding-#{$i}{
+        padding: $i*5px;
+    }
+    .gap-#{$i}{
+        gap: $i*1%;
+    }
+    .radius-#{$i}{
+        border-radius: $i*1px;
+    }
+    .botton-#{$i}{
+     margin-bottom: $i*10px;   
+    }
+    .top-#{$i} {
+        margin-top: $i*10px;
+    }
+    .top-botton-#{$i} {
+        margin-top: $i*10px;
+         margin-bottom: $i*10px;
+    }
+}
+$colors: (
+    xok :rgba(18, 23, 34, 0.7),
+    safed:rgba(232, 241, 255, 1),
+    siyoh:rgba(18, 23, 34, 1),
+    siyohcha:rgba(18, 23, 34, 0.6)
+);
+@each $name , $color in $colors {
+    .color-#{$name}{
+        color: $color;
+    }
+}
+$Bcolors: (
+    kabut:rgba(64, 88, 255, 1),
+    siyoh:rgba(18, 23, 34, 1),
+    safedcha:lightpink,
+    zardcha:rgb(207, 138, 149),
+);
+@each $name , $Bcolor in $Bcolors {
+    .Bcolor-#{$name} {
+        background-color: $Bcolor;
+    }
+}
+@mixin btn ($w,$h,$back) {
+    width:$w ;
+    height: $h;
+    color: rgba(64, 88, 255, 1);
+    background-color:$back ;
+    border: none;
+    border-radius: 20px;
+}
+    .button {
+        @include btn(132px,40px ,rgba(64, 140, 255, 0.1) )
+    }   
+.left {
+    button {
+        @include btn(158px,48px ,rgba(64, 88, 255, 1) );
+        color: white;
+    }
+}
+.tr {
+    margin: 50px auto;
+}
+.leftside {
+    margin-left: 50px;
+    p {
+        margin-bottom: 30px;
+    }
+}
+.but {
+    @include btn(213px,49px ,rgba(64, 140, 255, 0.1) );
+    margin: 20px auto;
+    margin-left: 42%;
+}
+.tt{
+    margin: 20px auto;
+   padding: 100px 0px
+}
+.bt {
+    @include btn(158px,46px , rgba(255, 255, 255, 1));
+    margin-left: 43%;
+}
+.rr {
+    p {
+        margin: 10px 0px;
+    }
+}
